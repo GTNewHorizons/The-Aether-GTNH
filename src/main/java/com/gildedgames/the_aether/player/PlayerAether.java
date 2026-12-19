@@ -297,25 +297,7 @@ public class PlayerAether implements IPlayerAether {
                 if (this.timeInPortal >= 1.0F) {
                     this.timeInPortal = 1.0F;
                 }
-            } else if (this.getEntity()
-                .isPotionActive(Potion.confusion)
-                && this.getEntity()
-                    .getActivePotionEffect(Potion.confusion)
-                    .getDuration() > 60) {
-                        this.timeInPortal += 0.006666667F;
-
-                        if (this.timeInPortal > 1.0F) {
-                            this.timeInPortal = 1.0F;
-                        }
-                    } else {
-                        if (this.timeInPortal > 0.0F) {
-                            this.timeInPortal -= 0.05F;
-                        }
-
-                        if (this.timeInPortal < 0.0F) {
-                            this.timeInPortal = 0.0F;
-                        }
-                    }
+            }
         }
 
         if (!player.worldObj.isRemote) {
