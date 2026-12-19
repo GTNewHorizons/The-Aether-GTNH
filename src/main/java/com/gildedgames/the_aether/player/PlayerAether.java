@@ -296,7 +296,15 @@ public class PlayerAether implements IPlayerAether {
                 if (this.timeInPortal >= 1.0F) {
                     this.timeInPortal = 1.0F;
                 }
-            }
+            } else {
+                        if (this.timeInPortal > 0.0F) {
+                            this.timeInPortal -= 0.05F;
+                        }
+
+                        if (this.timeInPortal < 0.0F) {
+                            this.timeInPortal = 0.0F;
+                        }
+                    }
         }
 
         if (!player.worldObj.isRemote) {
