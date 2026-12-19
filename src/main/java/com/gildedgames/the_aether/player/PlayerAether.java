@@ -291,20 +291,14 @@ public class PlayerAether implements IPlayerAether {
             this.prevTimeInPortal = this.timeInPortal;
 
             if (this.isInsideBlock(BlocksAether.aether_portal)) {
+
                 this.timeInPortal += 0.0125F;
+                if (this.timeInPortal >= 1.0F) this.timeInPortal = 1.0F;
 
-                if (this.timeInPortal >= 1.0F) {
-                    this.timeInPortal = 1.0F;
-                }
             } else {
-                        if (this.timeInPortal > 0.0F) {
-                            this.timeInPortal -= 0.05F;
-                        }
-
-                        if (this.timeInPortal < 0.0F) {
-                            this.timeInPortal = 0.0F;
-                        }
-                    }
+                if (this.timeInPortal > 0.0F) this.timeInPortal -= 0.05F;
+                if (this.timeInPortal < 0.0F) this.timeInPortal = 0.0F;
+            }
         }
 
         if (!player.worldObj.isRemote) {
